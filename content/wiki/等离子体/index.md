@@ -1,6 +1,6 @@
 ---
 title: 等离子体
-aliases: [等离子气体, 电浆, Debye 长度]
+aliases: [等离子气体, 电浆]
 categories: [等离子体物理]
 navboxes: [等离子体物理]
 ---
