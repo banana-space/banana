@@ -39,7 +39,7 @@ navboxes: [等离子体物理]
 
 ::: definition [Debye 长度]
 设等离子体的电子数密度为 $n_\mathrm{e}$、电子[[温度]]为 $T_\mathrm{e}$，
-则其 **Debye 长度**定义为
+则其 **[[Debye 长度]]**定义为
 \[
 \lambda_\mathrm{D} = \sqrt{\frac{\varepsilon_0 k_\mathrm{B} T_\mathrm{e}}{n_\mathrm{e} e^2}} ,
 \]
@@ -80,7 +80,7 @@ $e$ 为[[元电荷]]。
 
 ::: definition [等离子体频率]
 设等离子体的电子数密度为 $n_\mathrm{e}$，电子质量为 $m_\mathrm{e}$，
-则其电子**等离子体频率**为
+则其电子**[[等离子体频率]]**为
 \[
 \omega_\mathrm{pe} = \sqrt{\frac{n_\mathrm{e} e^2}{\varepsilon_0 m_\mathrm{e}}} .
 \]
@@ -154,18 +154,6 @@ r_{\mathrm{L}, s} = \frac{v_\perp}{\lvert \Omega_s \rvert} .
   de: Plasma :n
   ja: プラズマ
   ko: 플라스마
-Debye 长度:
-  en: Debye length
-  fr: longueur de Debye :f
-  de: Debye-Länge :f
-  ja: Debye 長<ちょう>
-  ko: Debye 길이
-等离子体频率:
-  en: plasma frequency
-  fr: fréquence plasma :f
-  de: Plasmafrequenz :f
-  ja: [プラズマ振<しん>動<どう>数<すう>, プラズマ周<しゅう>波<は>数<すう>]
-  ko: 플라스마 진동수
 回旋频率:
   en: [gyrofrequency, cyclotron frequency]
 回旋半径:
