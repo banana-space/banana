@@ -6,7 +6,6 @@ navboxes: [交换代数]
 
 <problems>
 - “定义”一节中命题的证明不完整，只证明了由条件 7 可推出 $\mathfrak{m}$ 是主理想。
-- “例子”一节需要扩充。
 - 本条目引用了其他条目中定理的编号，跨页定理引用功能暂未实现。
 - “性质”一节最后一个命题似乎还需要假设 $\ker f\subsetneqq\mathfrak{p}$（例如 $f\colon\mathbb{Z}\to\mathbb{F}_3$、$\mathfrak{p}=(2)$ 时，或 $f$ 是到剩余域的商映射时，结论不成立）。
 </problems>
@@ -66,6 +65,126 @@ $y\in(x)$，与 $y$ 的取法矛盾。所以只有 $x^{-1}y\mathfrak{m}=R$。
 :::
 
 ## 例子
+
+::: example [整数环在素理想处的局部化]
+设 $p$ 是[[素数]]。[[整数|整数环]]在[[素理想]] $(p)$ 处的[[局部化]]
+\[
+\mathbb{Z}_{(p)}
+=
+\left\{
+\frac{a}{b} \in \mathbb{Q}
+\;\middle|\;
+a, b \in \mathbb{Z},\ p \nmid b
+\right\}
+\]
+是离散赋值环，其[[分式域]]为 $\mathbb{Q}$，
+[[极大理想]]为 $p\mathbb{Z}_{(p)}$，素元可取 $p$。
+
+事实上，每个非零元都唯一地写成 $p^n u$，
+其中 $n \geq 0$，$u$ 是 $\mathbb{Z}_{(p)}$ 的单位。
+相应的[[赋值]]为
+\[
+v_p \colon \mathbb{Q}^{\times} \longrightarrow \mathbb{Z},
+\qquad
+v_p(a/b) = v_p(a) - v_p(b),
+\]
+其中非零整数 $a$ 的 $v_p(a)$ 是其素因子分解中 $p$ 的指数。
+因此
+\[
+\mathbb{Z}_{(p)}
+=
+\{0\} \cup
+\{x \in \mathbb{Q}^{\times} \mid v_p(x) \geq 0\}.
+\]
+:::
+
+::: example [多项式环在原点处的局部化]
+设 $k$ 是域。环
+\[
+k[t]_{(t)}
+=
+\left\{
+\frac{f(t)}{g(t)}
+\;\middle|\;
+f, g \in k[t],\ g(0) \neq 0
+\right\}
+\]
+是离散赋值环，其分式域为 $k(t)$，
+极大理想为 $t k[t]_{(t)}$，素元可取 $t$。
+
+每个非零元都唯一地写成 $t^n u$，
+其中 $n \geq 0$，$u$ 是 $k[t]_{(t)}$ 的单位。
+相应的赋值记录[[有理函数]]在 $t = 0$ 处的零点阶数，
+极点则对应负的赋值。
+例如
+\[
+v\left(\frac{t^3(1 + t)}{1 + t^2}\right) = 3,
+\qquad
+v(t^{-2}) = -2.
+\]
+几何上，$k[t]_{(t)}$ 是[[仿射空间（代数几何）|仿射直线]]在原点处的局部环，
+其元素是在原点处没有极点的有理函数。
+:::
+
+::: example [形式幂级数环]
+设 $k$ 是域。[[形式幂级数|形式幂级数环]] $k[[t]]$ 是离散赋值环，
+其分式域为[[形式 Laurent 级数|形式 Laurent 级数域]] $k((t))$，
+极大理想为 $t k[[t]]$，素元可取 $t$。
+
+对非零形式幂级数
+\[
+f = \sum_{i \geq 0} a_i t^i,
+\]
+令 $n$ 为满足 $a_n \neq 0$ 的最小下标，则
+\[
+f = t^n u,
+\qquad
+u \in k[[t]]^{\times}.
+\]
+这里 $u$ 可逆，是因为其常数项 $a_n$ 非零。
+相应的赋值为
+\[
+v(f) = \min\{i \geq 0 \mid a_i \neq 0\}.
+\]
+
+环 $k[[t]]$ 是 $k[t]_{(t)}$ 关于极大理想 $(t)$ 的[[完备化（交换代数）|完备化]]：
+\[
+k[[t]]
+\simeq
+\varprojlim_{n \geq 1} k[t]_{(t)}/(t^n).
+\]
+:::
+
+::: example [$p$ 进整数环]
+设 $p$ 是素数。[[$p$ 进数|$p$ 进整数环]] $\mathbb{Z}_p$
+是离散赋值环，其分式域为[[$p$ 进数|$p$ 进数域]] $\mathbb{Q}_p$，
+极大理想为 $p\mathbb{Z}_p$，素元可取 $p$。
+
+每个非零 $p$ 进整数都唯一地写成
+\[
+x = p^n u,
+\qquad
+n \geq 0,\quad u \in \mathbb{Z}_p^{\times},
+\]
+相应的赋值为 $v_p(x) = n$。
+在 $p$ 进展开
+\[
+x = \sum_{i \geq 0} a_i p^i,
+\qquad
+a_i \in \{0, 1, \ldots, p - 1\}
+\]
+中，$v_p(x)$ 就是第一个非零数位的下标。
+
+环 $\mathbb{Z}_p$ 是 $\mathbb{Z}_{(p)}$
+关于极大理想 $(p)$ 的完备化：
+\[
+\mathbb{Z}_p
+\simeq
+\varprojlim_{n \geq 1} \mathbb{Z}_{(p)}/(p^n).
+\]
+特别地，$\mathbb{Z}_{(p)}$ 的元素是有理数，
+而其完备化 $\mathbb{Z}_p$ 还包含不属于 $\mathbb{Q}$ 的元素。
+:::
 
 ## 性质
 
