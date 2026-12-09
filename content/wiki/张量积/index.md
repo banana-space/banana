@@ -113,8 +113,8 @@ $A$ 的 [[Hopf 代数]]结构（如果有）视为 $A$-模。
 ## 例子
 
 ::: example [有限维向量空间]
-设 $k$ 是域，$V$、$W$ 分别是 $m$ 维、$n$ 维
-$k$-向量空间，基分别为
+设 $k$ 是[[域]]，$V$、$W$ 分别是 $m$ 维、$n$ 维
+$k$-[[向量空间]]，[[基]]分别为
 \[
 e_1,\ldots,e_m,
 \qquad
@@ -124,7 +124,7 @@ f_1,\ldots,f_n.
 \[
 \{e_i \otimes f_j \mid 1 \leq i \leq m,\ 1 \leq j \leq n\}
 \]
-是 $V \otimes_k W$ 的一组基。特别地，
+是 $V \otimes_k W$ 的一组基。特别地，其[[维数（线性代数）|维数]]满足
 \[
 \dim_k(V \otimes_k W)
 =
@@ -141,7 +141,7 @@ v \otimes w
 \sum_{i,j} a_i b_j(e_i \otimes f_j).
 \]
 因此，在选定基之后，
-可以把 $V \otimes_k W$ 与 $m \times n$ 矩阵空间等同，
+可以把 $V \otimes_k W$ 与 $m \times n$ [[矩阵]]空间等同，
 其中 $e_i \otimes f_j$ 对应矩阵单位 $E_{ij}$，
 $v \otimes w$ 对应矩阵 $(a_i b_j)$。
 
@@ -150,14 +150,14 @@ $v \otimes w$ 对应矩阵 $(a_i b_j)$。
 \[
 e_1 \otimes e_1 + e_2 \otimes e_2
 \]
-对应秩为 $2$ 的单位矩阵，
+对应[[秩（线性代数）|秩]]为 $2$ 的单位矩阵，
 而任何形如 $v \otimes w$ 的张量对应的矩阵秩至多为 $1$。
 :::
 
 ::: example [有限循环群]
 设 $m$、$n$ 是正整数。
 把[[循环群]] $\mathbb{Z}/m\mathbb{Z}$、
-$\mathbb{Z}/n\mathbb{Z}$ 视为 $\mathbb{Z}$-模，则
+$\mathbb{Z}/n\mathbb{Z}$ 视为 $\mathbb{Z}$-[[模]]，则
 \[
 (\mathbb{Z}/m\mathbb{Z})
 \otimes_{\mathbb{Z}}
@@ -168,8 +168,8 @@ $\mathbb{Z}/n\mathbb{Z}$ 视为 $\mathbb{Z}$-模，则
 d = \gcd(m,n).
 \]
 
-事实上，对交换环 $A$、理想 $I$ 和 $A$-模 $M$，
-有自然同构
+事实上，对[[交换环]] $A$、[[理想]] $I$ 和 $A$-模 $M$，
+有[[自然同构]]
 \[
 (A/I) \otimes_A M \simeq M/IM,
 \qquad
@@ -206,7 +206,7 @@ m(\mathbb{Z}/n\mathbb{Z}) \\
 :::
 
 ::: remark [张量积不保持单射]
-考虑单射
+考虑[[单射]]
 \[
 f \colon \mathbb{Z} \longrightarrow \mathbb{Z},
 \qquad
