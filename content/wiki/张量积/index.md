@@ -110,6 +110,131 @@ $k$-[[结合代数|代数]] $A$ 上的模。
 $A$ 的 [[Hopf 代数]]结构（如果有）视为 $A$-模。
 :::
 
+## 例子
+
+::: example [有限维向量空间]
+设 $k$ 是域，$V$、$W$ 分别是 $m$ 维、$n$ 维
+$k$-向量空间，基分别为
+\[
+e_1,\ldots,e_m,
+\qquad
+f_1,\ldots,f_n.
+\]
+则
+\[
+\{e_i \otimes f_j \mid 1 \leq i \leq m,\ 1 \leq j \leq n\}
+\]
+是 $V \otimes_k W$ 的一组基。特别地，
+\[
+\dim_k(V \otimes_k W)
+=
+(\dim_k V)(\dim_k W)
+=
+mn.
+\]
+
+具体而言，若
+$v = \sum_i a_i e_i$、$w = \sum_j b_j f_j$，则
+\[
+v \otimes w
+=
+\sum_{i,j} a_i b_j(e_i \otimes f_j).
+\]
+因此，在选定基之后，
+可以把 $V \otimes_k W$ 与 $m \times n$ 矩阵空间等同，
+其中 $e_i \otimes f_j$ 对应矩阵单位 $E_{ij}$，
+$v \otimes w$ 对应矩阵 $(a_i b_j)$。
+
+但并非每个张量都能写成单个 $v \otimes w$。
+例如，当 $V = W = k^2$ 时，
+\[
+e_1 \otimes e_1 + e_2 \otimes e_2
+\]
+对应秩为 $2$ 的单位矩阵，
+而任何形如 $v \otimes w$ 的张量对应的矩阵秩至多为 $1$。
+:::
+
+::: example [有限循环群]
+设 $m$、$n$ 是正整数。
+把[[循环群]] $\mathbb{Z}/m\mathbb{Z}$、
+$\mathbb{Z}/n\mathbb{Z}$ 视为 $\mathbb{Z}$-模，则
+\[
+(\mathbb{Z}/m\mathbb{Z})
+\otimes_{\mathbb{Z}}
+(\mathbb{Z}/n\mathbb{Z})
+\simeq
+\mathbb{Z}/d\mathbb{Z},
+\qquad
+d = \gcd(m,n).
+\]
+
+事实上，对交换环 $A$、理想 $I$ 和 $A$-模 $M$，
+有自然同构
+\[
+(A/I) \otimes_A M \simeq M/IM,
+\qquad
+(a + I) \otimes x \longmapsto ax + IM.
+\]
+其逆映射由 $x + IM \mapsto (1 + I) \otimes x$ 给出。
+应用于 $A = \mathbb{Z}$、$I = m\mathbb{Z}$、
+$M = \mathbb{Z}/n\mathbb{Z}$，得到
+\[
+\begin{aligned}
+(\mathbb{Z}/m\mathbb{Z})
+\otimes_{\mathbb{Z}}
+(\mathbb{Z}/n\mathbb{Z})
+&\simeq
+(\mathbb{Z}/n\mathbb{Z})/
+m(\mathbb{Z}/n\mathbb{Z}) \\
+&\simeq
+\mathbb{Z}/(m\mathbb{Z} + n\mathbb{Z}) \\
+&=
+\mathbb{Z}/d\mathbb{Z}.
+\end{aligned}
+\]
+
+例如，
+\[
+(\mathbb{Z}/4\mathbb{Z})
+\otimes_{\mathbb{Z}}
+(\mathbb{Z}/6\mathbb{Z})
+\simeq
+\mathbb{Z}/2\mathbb{Z}.
+\]
+当 $m$、$n$ 互素时，张量积为零，
+尽管两个因子都可能非零。
+:::
+
+::: remark [张量积不保持单射]
+考虑单射
+\[
+f \colon \mathbb{Z} \longrightarrow \mathbb{Z},
+\qquad
+a \longmapsto 2a.
+\]
+将其与 $\mathbb{Z}/2\mathbb{Z}$ 做张量积。
+在自然同构
+\[
+\mathbb{Z} \otimes_{\mathbb{Z}}
+(\mathbb{Z}/2\mathbb{Z})
+\simeq
+\mathbb{Z}/2\mathbb{Z}
+\]
+下，诱导映射
+\[
+f \otimes \operatorname{id}
+\colon
+\mathbb{Z}/2\mathbb{Z}
+\longrightarrow
+\mathbb{Z}/2\mathbb{Z}
+\]
+是乘以 $2$ 的映射，即零映射，因此不是单射。
+
+这说明张量积一般不保持单射；
+要求 $- \otimes_A M$ 保持单射，
+正是要求 $M$ 为[[平坦模]]。
+:::
+
 ## 性质
 
 ### 伴随性
