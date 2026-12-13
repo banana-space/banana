@@ -3,10 +3,6 @@ title: 范数
 categories: [泛函分析]
 ---
 
-<problems>
-- “例子”一节第二个例子中，$BC(X,K)$ 上的范数似乎应为 $\sup_{x\in X}|f(x)|$。
-</problems>
-
 **范数**是 [[Euclid 空间]]中向量的长度在一般[[向量空间]]上的推广。
 
 ## 定义
@@ -108,14 +104,15 @@ x\longmapsto \left\| x \right\|_p =
 上的范数彼此等价，并且是完备的。
 :::
 
-::: example
-设 $X$ 是拓扑空间，
-可定义 $X$ 上的有界连续函数空间 $BC(X,K)$ 上的范数为
+::: example 
+设 $X$ 是非空拓扑空间，$(K, |\cdot|)$ 是赋范域。
+记 $BC(X, K)$ 为所有有界连续函数 $X \to K$ 构成的向量空间。
+则
 \[
-f \longmapsto \left\| f \right\| =
-\sup_{x\in X}f(x).
+\| f \|_\infty = \sup_{x \in X} |f (x)|
 \]
-如果 $K$ 上的赋值是完备的，$BC(X)$ 都是完备的。
+是 $BC(X, K)$ 上的范数。
+若 $K$ 关于该绝对值完备，则 $BC(X, K)$ 在此范数下也完备。
 :::
 
 ::: example
