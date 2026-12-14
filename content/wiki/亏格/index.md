@@ -1,6 +1,6 @@
 ---
 title: 亏格
-categories: [广泛概念]
+categories: [代数拓扑, 代数几何]
 ---
 
 <problems>
