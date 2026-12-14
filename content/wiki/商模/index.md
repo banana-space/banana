@@ -4,13 +4,17 @@ categories: [模论]
 navboxes: [模论]
 ---
 
-将[[模]] $M$ 的[[子模]] $N$ 中的元素都视为零，
-所得的模 $M / N$ 称为**商模**。
-其中，$m$、$m'$ 的像相等，当且仅当 $m - m' \in N$。
+在[[代数学]]中，**商模**是将[[模]] $M$ 的[[子模]] $N$ 中的元素都视为零
+而得到的模，记为 $M / N$。
+大致来说，$M$ 中的两个元素 $m$、$m'$ 在 $M / N$ 中相等，
+当且仅当它们相差 $N$ 中的元素，即 $m - m' \in N$。
 
 若 $N$ 由一族元素生成，
-商去 $N$ 就相当于加入这些[[生成元]]等于零的关系。
-底环为域时，这一构造就是[[商向量空间]]。
+商去 $N$ 就相当于在 $M$ 中加入“这些元素等于零”的关系。
+因此，商模是用[[生成元]]和关系描述模的基本工具。
+
+商模是[[商群]]、[[商向量空间]]的类比。
+特别地，当底环为[[域]]时，商模就是商向量空间。
 
 ## 定义
 
@@ -27,59 +31,56 @@ r (m + N) = r m + N .
 所得的 $R$-左模称为 $M$ 关于 $N$ 的**商模**。
 :::
 
-$N$ 对环作用封闭，保证上述运算不依赖代表元的选择。
-自然的**商映射**
+由于 $N$ 对环的作用封闭，上述作用不依赖代表元的选择。
+我们称自然的映射
 \[
 \pi \colon M \longrightarrow M / N,
 \qquad m \longmapsto m + N
 \]
-是满的[[模|模同态]]，其核为 $N$，因而给出[[短正合列]]
+为**商映射**。
+它是满的[[模|模同态]]，其[[核]]为 $N$，因而给出[[短正合列]]
 \[
 0 \longrightarrow N \longrightarrow M
-\xrightarrow{\pi} M / N \longrightarrow 0 ,
+\overset{\pi}{\longrightarrow} M / N \longrightarrow 0 ,
 \]
-其中 $N \to M$ 为含入映射。
+其中 $N \to M$ 为[[含入映射]]。
 右模的商模类似地定义。
 
 ## 例子
 
-::: example [自由模的商未必自由]
-设 $n \geq 2$ 为整数。
-$\mathbb{Z}$-模 $\mathbb{Z} / n \mathbb{Z}$
-由 $\bar{1} = 1 + n \mathbb{Z}$ 生成，且
-\[
-n \bar{1} = 0, \qquad \bar{1} \neq 0 .
-\]
-自由 $\mathbb{Z}$-模中不存在这样的非零元素，
-所以 $\mathbb{Z} / n \mathbb{Z}$ 不是[[自由模]]，
-尽管它是自由模 $\mathbb{Z}$ 的商。
+::: example [平凡情形]
+设 $R$ 是环，$M$ 是 $R$-左模。
+则 $M / 0 \simeq M$，而 $M / M \simeq 0$。
 :::
 
-::: example [多项式模]
-设 $k$ 是[[域]]。
-商模 $M = k[t] / (t^2)$ 中的元素唯一写成
-\[
-a \bar{1} + b \bar{t}, \qquad a, b \in k ,
-\]
-其中 $\bar{1}$、$\bar{t}$ 分别为 $1$、$t$ 的像。
+::: example [循环群]
+设 $n \geq 2$ 为整数。
+则 $\mathbb{Z}$-模 $\mathbb{Z} / n \mathbb{Z}$
+是 $n$ 阶[[循环群]]。
+特别地，自由模的商模未必自由。
+:::
 
-作为 $k$-[[向量空间]]，$M$ 的基为 $\bar{1}$、$\bar{t}$；
-其 $k[t]$-模结构还记录了 $t$ 的作用：
-\[
-t \cdot (a \bar{1} + b \bar{t}) = a \bar{t} .
-\]
-因此，$t$ 的作用非零，而 $t^2$ 的作用为零。
+::: example [截断多项式]
+设 $k$ 是[[域]]。
+商模 $M = k[t] / (t^2)$ 作为 $k$-[[向量空间]]以 $1$、$t$ 两个元素为一组基。
+元素 $t \in k[t]$ 的作用非零，它将 $1$ 映射到 $t$，而 $t$ 映射到 $0$；
+元素 $t^2 \in k[t]$ 的作用为零。
 :::
 
 ## 性质
 
 ### 万有性质
 
+商模的[[万有性质]]是说，
+从 $M / N$ 出发的模同态即是从 $M$ 出发并将 $N$ 映到 $0$ 的模同态。
+换言之，商映射 $M \to M / N$ 是含入映射 $N \to M$ 的[[余核]]。
+
 ::: proposition [万有性质] {@prop:universal}
 设 $R$ 是环，$M$、$P$ 是 $R$-左模，$N \subset M$ 是子模，
 $\pi \colon M \to M / N$ 为商映射。
-对满足 $N \subset \ker f$ 的模同态 $f \colon M \to P$，
-存在唯一的模同态
+
+则对任意模同态 $f \colon M \to P$，若 $N \subset \ker f$，
+则存在唯一的模同态
 \[
 \bar{f} \colon M / N \longrightarrow P
 \]
@@ -95,12 +96,9 @@ $\pi \colon M \to M / N$ 为商映射。
 
 若 $m + N = m' + N$，则 $m - m' \in N \subset \ker f$，
 故 $f (m) = f (m')$。
-因此上述公式良定，且保持加法与 $R$ 的作用，
+因此上述公式良定义，且保持加法与 $R$ 的作用，
 给出所求的模同态。
 :::
-
-在[[模|模范畴]]中，
-这说明商映射是含入映射 $N \to M$ 的[[余核]]。
 
 ### 第一同构定理
 
@@ -114,8 +112,8 @@ M / \ker f \longrightarrow \operatorname{im} f,
 :::
 
 ::: proof
-由 @prop:universal，上述映射是良定的模同态。
-它按像的定义为满射；
+由 @prop:universal，上述映射是良定义的模同态。
+它显然是满射。
 若 $f (m) = 0$，则 $m \in \ker f$，故其核为零。
 因此它是同构。
 :::
@@ -148,21 +146,6 @@ M / \ker f \longrightarrow \operatorname{im} f,
 因此两种对应互逆，并保持包含关系。
 :::
 
-## 参考文献
-
-商模及其基本性质见 [@AdkinsWeintraub1992, 第 3.2 节]。
-
-```bibliography
-AdkinsWeintraub1992:
-  type: book
-  author: [William A. Adkins, Steven H. Weintraub]
-  title: 'Algebra: An Approach via Module Theory'
-  year: 1992
-  series: Graduate Texts in Mathematics
-  volume: 136
-  publisher: Springer
-  doi: '10.1007/978-1-4612-0923-2'
-```
 
 ```terms
 商模:
