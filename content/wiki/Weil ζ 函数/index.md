@@ -84,7 +84,7 @@ Weil $\zeta$ 函数满足如下性质：
 - （Riemann 猜想）
   如果 $X$ 是[[紧合]][[光滑]]簇，
   则多项式 $P_k$ 的根 $\alpha_{i,k}$ 满足
-  $|\alpha_{i,k}| = q^{-\frac{i}{2}}$，
+  $|\alpha_{i,k}| = q^{-\frac{k}{2}}$，
   其中 $\alpha_{i,k}$ 落在 $\mathbb{C}$ 中，
   $|\cdot|$ 表示 $\mathbb{C}$ 上通常的绝对值。
 
