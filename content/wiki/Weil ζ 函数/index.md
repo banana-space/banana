@@ -6,7 +6,6 @@ categories: [特殊函数, 代数几何]
 
 <problems>
 - “例子”一节中椭圆曲线的例子尚未写完。
-- “Weil 猜想”一节中，Riemann 猜想一项的 $|\alpha_{i,k}| = q^{-\frac{i}{2}}$ 似乎应为 $|\alpha_{i,k}| = q^{-\frac{k}{2}}$（指数应与多项式 $P_k$ 的下标一致）。
 </problems>
 
 **Weil $\zeta$ 函数**是对[[有限域]]上[[代数簇]]
@@ -61,7 +60,7 @@ $N(x)$ 表示点 $x$ 处[[剩余域]]的元素个数。
 Weil $\zeta$ 函数满足如下性质：
 
 - （有理性）
-  记 $T = q^{-s}$，$Z_X(T)=\zeta_X(q^{-s})$，则有
+  记 $T = q^{-s}$，$Z_X(T) = \zeta_X(s)$，则有
   \[
   Z_X(T) =
   \prod_{k = 0}^{2n} P_k(T)^{(-1)^{k+1}}.
@@ -84,7 +83,7 @@ Weil $\zeta$ 函数满足如下性质：
 - （Riemann 猜想）
   如果 $X$ 是[[紧合]][[光滑]]簇，
   则多项式 $P_k$ 的根 $\alpha_{i,k}$ 满足
-  $|\alpha_{i,k}| = q^{-\frac{i}{2}}$，
+  $|\alpha_{i,k}| = q^{-\frac{k}{2}}$，
   其中 $\alpha_{i,k}$ 落在 $\mathbb{C}$ 中，
   $|\cdot|$ 表示 $\mathbb{C}$ 上通常的绝对值。
 
