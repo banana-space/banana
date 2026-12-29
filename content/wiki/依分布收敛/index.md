@@ -127,6 +127,19 @@ $P(X= 0)= 1$，则 $X_n$ 依分布收敛到 $X$，而如果在 @closed-set-defin
 则等号均不能取到。
 :::
 
+:::remark {@convergence-in-d-on-metric-space}
+我们可以谈论取值于度量空间上的随机变量的依分布收敛，
+此时依分布收敛定义为
+@equivalent-characterization-of-convergence-in-d 的
+@continuous-bounded-function-definition-of-convergence-in-d、
+@closed-set-definition-of-convergence-in-d、
+@open-set-definition-of-convergence-in-d
+中之一。可以证明 @closed-set-definition-of-convergence-in-d、
+@open-set-definition-of-convergence-in-d 蕴含
+@continuous-bounded-function-definition-of-convergence-in-d
+对一般的度量空间也成立 （证明待补充，见 Schervish Theory of Statistics）。
+:::
+
 ### 基本性质
 
 依分布收敛可以说是常见收敛类型中最弱的。其它的收敛可以推出它，而反过来则不能或需要额外条件。
@@ -319,11 +332,55 @@ Skorokhod 表示定理以及 a.s. 收敛 $\implies$ 依概率收敛 $\implies$ �
 $g(X_n) \overset{d}{\to} g(X)$。
 :::
 
-- （Slutsky 引理）如果 $X_n \xrightarrow{d} X$，$Y_n \xrightarrow{p} 0$，则
+:::proposition [Slutsky 引理]
+如果 $X_n$，$Y_n$ 是 $d$ 维随机向量，
+$X_n \xrightarrow{d} X$，$Y_n \xrightarrow{p} c$ （常值随机变量），则
 
-  - $X_n + Y_n \xrightarrow{d} X$；
+- $X_n + Y_n \xrightarrow{d} X+c$；
 
-  - $X_n Y_n \xrightarrow{d} 0$。
+- $X_n Y_n \xrightarrow{d} cX$。
+
+- 若 $c\ne 0$，则 $X_n/Y_n \xrightarrow{d} X/c$。
+:::
+
+证明需要两条引理。
+
+:::lemma {@Slutsky-lemma-1}
+如果 $X_n$，$Y_n$ 是 $d$ 维随机向量，
+$X_n \xrightarrow{d} X$，$Y_n \equiv c$，则 $(X_n, c) \xrightarrow{d} (X, c)$。
+:::
+
+:::proof
+用定义验证或考虑特征函数。
+:::
+
+:::lemma   {@Slutsky-lemma-2}
+$X_n, Y_n$ 是取值于同一度量空间 $\Omega$ 上的随机变量，若 $d(X_n, Y_n)\xrightarrow{p} 0$，
+$X_n \xrightarrow{d} X$ (见 @convergence-in-d-on-metric-space)，则 $Y_n \xrightarrow{d} X$。
+:::
+
+:::proof
+任取闭集 $B\subseteq\Omega$，由 @equivalent-characterization-of-convergence-in-d
+只须证明 $\limsup_{n\to+\infty} P(Y_n\in B)\le P(X\in B)$。定义 $d(x, B)= \inf_{y\in B} d(x, y)$，则
+\[
+(Y_n\in B)\subseteq ( d(X_n, B)\le\epsilon  )\cup ( d(X_n, Y_n) >\epsilon  ).
+\]
+对于闭集 $C_{\epsilon} \overset{\text{def}}{=}  \{ x: d(x, B)\le\epsilon  \}  $，
+\[
+    P(Y_n\in B) \le P( d(X_n, B)\le\epsilon  )+ P( d(X_n, Y_n) >\epsilon  )
+=  P(X_n\in C_{\epsilon}) + P( d(X_n, Y_n) >\epsilon  ).
+\]
+取上极限，并注意由 $X_n \xrightarrow{d} X$ 和 @equivalent-characterization-of-convergence-in-d
+有 $ \limsup_{n\to+\infty} P(X_n\in C_{\epsilon}) \le P(X\in C_{\epsilon} ) $，
+由假设 $d(X_n, Y_n)\xrightarrow{p} 0$，
+我们得到 $\limsup_{n\to+\infty}  P(Y_n\in B) \le  P(X\in C_{\epsilon} ) $。
+因为 $B$ 是闭集，所以 $\cap_{\epsilon > 0} C_{\epsilon} = B $，
+从而 $\limsup_{n\to+\infty}  P(Y_n\in B) \le  P(X\in B) $。
+:::
+
+由 @Slutsky-lemma-1 和 @Slutsky-lemma-2,
+知在 Slutsky 引理的两个条件下有 $(X_n, Y_n) \xrightarrow{d} (X, c) $，
+再由连续映射定理即可得到 Slutsky 引理的三个断言。
 
 最后举一个淡收敛的性质，它说明淡收敛的定义可以减弱。
 
