@@ -9,6 +9,7 @@ navboxes: [概率论]
 - “等价刻画”一节命题的证明中，“第 2 项蕴含第 3 项”部分的等式 $E(\phi_j(f(X_n)))= E(\phi_j(f(X)))$ 似乎只在 $n\to +\infty$ 的极限下成立。
 - “基本性质”一节中关于矩收敛的命题的证明（必要性部分）里，$Y_n$ 似乎应定义为 $(|X_n|^r- |X|^r)1_{B_n^c}$，才与之后的估计 $|Y_n|\le t^r+ |X|^r$ 一致。
 - “连续性定理”证明第 1 部分中，$|\phi_n(t) - \phi(t)|$ 的估计的第二步似乎应为不等号 $\leq$ 而不是等号。
+- @convergence-in-d-on-metric-space 中的断言缺少证明。
 </problems>
 
 **依分布收敛**是[[概率论]]中[[随机变量]]的一种较弱的收敛性，它只要求分布函数在某种意义上收敛。
@@ -127,17 +128,17 @@ $P(X= 0)= 1$，则 $X_n$ 依分布收敛到 $X$，而如果在 @closed-set-defin
 则等号均不能取到。
 :::
 
-:::remark {@convergence-in-d-on-metric-space}
+::: remark {@convergence-in-d-on-metric-space}
 我们可以谈论取值于度量空间上的随机变量的依分布收敛，
 此时依分布收敛定义为
 @equivalent-characterization-of-convergence-in-d 的
 @continuous-bounded-function-definition-of-convergence-in-d、
 @closed-set-definition-of-convergence-in-d、
 @open-set-definition-of-convergence-in-d
-中之一。可以证明 @closed-set-definition-of-convergence-in-d、
+之一。可以证明 @closed-set-definition-of-convergence-in-d、
 @open-set-definition-of-convergence-in-d 蕴含
 @continuous-bounded-function-definition-of-convergence-in-d
-对一般的度量空间也成立 （证明待补充，见 Schervish Theory of Statistics）。
+对一般的度量空间也成立（见 [@Schervish1995]）。
 :::
 
 ### 基本性质
@@ -310,56 +311,75 @@ M\ge E(|X_n|^{1+\delta}) \ge E(|X_n| 1_{\{|X_n|> t\}} t^{\delta}),
 后者在 $t\to +\infty$ 时趋于 $0$。
 :::
 
-::: proposition [连续映射定理]
-设 $X_n\overset{d}{\to} X$，$g: \mathbb R^n\to \mathbb R$ 是一个 Borel 函数，
-且 $P(X \in C_g) = 1$（$C_g$ 是 $g$ 的连续点形成的集合），则 $g(X_n) \overset{d}{\to} g(X)$。
+下面的结果对随机向量也成立，此时依分布收敛的含义见 @convergence-in-d-on-metric-space。
+
+::: proposition [连续映射定理] {@prop:continuous-mapping}
+设 $X_n$、$X$ 是 $k$ 维随机向量，$X_n \xrightarrow{d} X$，
+$g \colon \mathbb R^k\to \mathbb R^m$ 是 Borel 函数，
+且 $P(X \in C_g) = 1$（$C_g$ 是 $g$ 的连续点形成的集合），则 $g(X_n) \xrightarrow{d} g(X)$。
 :::
 
 ::: remark
 对每个 $\epsilon > 0$，集合
 \[
-A_{\epsilon} = \{ x : \text{存在 }\delta > 0, \sup\nolimits_{y_1, y_2\in (x-\delta, x+\delta)} |g(y_1)- g(y_2)| <\epsilon  \}
+A_{\epsilon} = \{ x \mid \text{存在 }\delta > 0, \sup\nolimits_{y_1, y_2\in B(x, \delta)} |g(y_1)- g(y_2)| <\epsilon  \}
 \]
-是开集。$C_g= \cap_{n= 1}^{+\infty} A_{\frac 1n}$ 是一个 $G_{\delta}$ 集，
+是开集，其中 $B(x, \delta)$ 是以 $x$ 为中心、$\delta$ 为半径的开球。
+$C_g= \bigcap_{n= 1}^{+\infty} A_{1/n}$ 是一个 $G_{\delta}$ 集，
 所以 $(X\in C_g)$ 总是一个可测集。
 :::
 
 ::: proof
-回忆：如果 $Y_n\to Y$ a.s.，$P(Y\in C_g) = 1$，则 $g(Y_n) \to g(Y)$ a.s.
-（$g(Y_n) \not \to g(Y)$ 只可能在事件 $Y_n\not\to Y$ 和 $Y\notin C_g$ 上发生）。
-由这一事实、
-Skorokhod 表示定理以及 a.s. 收敛 $\implies$ 依概率收敛 $\implies$ 依分布收敛知
-$g(X_n) \overset{d}{\to} g(X)$。
+任取闭集 $B \subset \mathbb R^m$，记 $D$ 为 $g^{-1}(B)$ 的闭包。
+如果 $x \in D \cap C_g$，则存在 $g^{-1}(B)$ 中的点列 $x_j \to x$，
+由 $g$ 在 $x$ 处连续知 $g(x_j) \to g(x)$，而 $B$ 是闭集，所以 $g(x) \in B$。
+这说明 $D \subset g^{-1}(B) \cup (\mathbb R^k \setminus C_g)$。
+
+对闭集 $D$
+使用 @equivalent-characterization-of-convergence-in-d 的 @closed-set-definition-of-convergence-in-d，
+得到
+\[
+\begin{aligned}
+  \limsup_{n\to+\infty} P(g(X_n) \in B)
+  & \le \limsup_{n\to+\infty} P(X_n \in D)
+  \le P(X \in D) \\
+  & \le P(g(X) \in B) + P(X \notin C_g)
+  = P(g(X) \in B) .
+\end{aligned}
+\]
+再由 @closed-set-definition-of-convergence-in-d 知 $g(X_n) \xrightarrow{d} g(X)$。
 :::
 
-:::proposition [Slutsky 引理]
-如果 $X_n$，$Y_n$ 是 $d$ 维随机向量，
-$X_n \xrightarrow{d} X$，$Y_n \xrightarrow{p} c$ （常值随机变量），则
+::: proposition [Slutsky 引理] {@prop:slutsky}
+设 $X_n$、$X$ 是 $d$ 维随机向量，$X_n \xrightarrow{d} X$。
 
-- $X_n + Y_n \xrightarrow{d} X+c$；
+- 若 $Y_n$ 是 $d$ 维随机向量，$Y_n \xrightarrow{p} c$，其中 $c \in \mathbb R^d$ 是常向量，
+  则 $X_n + Y_n \xrightarrow{d} X+c$。
 
-- $X_n Y_n \xrightarrow{d} cX$。
-
-- 若 $c\ne 0$，则 $X_n/Y_n \xrightarrow{d} X/c$。
+- 若 $Y_n$ 是实值随机变量，$Y_n \xrightarrow{p} c$，其中 $c \in \mathbb R$ 是常数，
+  则 $X_n Y_n \xrightarrow{d} cX$；如果还有 $c\ne 0$，则 $X_n/Y_n \xrightarrow{d} X/c$
+  （在 $Y_n = 0$ 处，约定 $X_n/Y_n = 0$）。
 :::
 
 证明需要两条引理。
 
-:::lemma {@Slutsky-lemma-1}
-如果 $X_n$，$Y_n$ 是 $d$ 维随机向量，
-$X_n \xrightarrow{d} X$，$Y_n \equiv c$，则 $(X_n, c) \xrightarrow{d} (X, c)$。
+::: lemma {@Slutsky-lemma-1}
+设 $X_n$、$X$ 是 $d$ 维随机向量，$X_n \xrightarrow{d} X$，$c \in \mathbb R^m$ 是常向量，
+则 $(X_n, c) \xrightarrow{d} (X, c)$。
 :::
 
-:::proof
-用定义验证或考虑特征函数。
+::: proof
+设 $h \colon \mathbb R^{d+m} \to \mathbb R$ 是有界连续函数，
+则 $x \mapsto h(x, c)$ 是 $\mathbb R^d$ 上的有界连续函数。
+由 $X_n \xrightarrow{d} X$ 得 $E(h(X_n, c)) \to E(h(X, c))$。
 :::
 
-:::lemma   {@Slutsky-lemma-2}
-$X_n, Y_n$ 是取值于同一度量空间 $\Omega$ 上的随机变量，若 $d(X_n, Y_n)\xrightarrow{p} 0$，
-$X_n \xrightarrow{d} X$ (见 @convergence-in-d-on-metric-space)，则 $Y_n \xrightarrow{d} X$。
+::: lemma {@Slutsky-lemma-2}
+设 $X_n$、$Y_n$ 是取值于同一度量空间 $\Omega$ 上的随机变量，若 $d(X_n, Y_n)\xrightarrow{p} 0$，
+$X_n \xrightarrow{d} X$（见 @convergence-in-d-on-metric-space），则 $Y_n \xrightarrow{d} X$。
 :::
 
-:::proof
+::: proof
 任取闭集 $B\subseteq\Omega$，由 @equivalent-characterization-of-convergence-in-d
 只须证明 $\limsup_{n\to+\infty} P(Y_n\in B)\le P(X\in B)$。定义 $d(x, B)= \inf_{y\in B} d(x, y)$，则
 \[
@@ -378,9 +398,16 @@ $X_n \xrightarrow{d} X$ (见 @convergence-in-d-on-metric-space)，则 $Y_n \xrig
 从而 $\limsup_{n\to+\infty}  P(Y_n\in B) \le  P(X\in B) $。
 :::
 
-由 @Slutsky-lemma-1 和 @Slutsky-lemma-2,
-知在 Slutsky 引理的两个条件下有 $(X_n, Y_n) \xrightarrow{d} (X, c) $，
-再由连续映射定理即可得到 Slutsky 引理的三个断言。
+::: proof [@prop:slutsky 的证明]
+设 $Y_n$ 取值于 $\mathbb R^m$，在第一种情形中 $m = d$，在第二种情形中 $m = 1$。
+由 @Slutsky-lemma-1，$(X_n, c) \xrightarrow{d} (X, c)$。
+而 $(X_n, Y_n)$ 与 $(X_n, c)$ 的距离是 $|Y_n - c|$，它依概率收敛到 $0$，
+所以由 @Slutsky-lemma-2 得 $(X_n, Y_n) \xrightarrow{d} (X, c)$。
+
+对 $g(x, y) = x + y$、$g(x, y) = x y$ 使用[连续映射定理](@prop:continuous-mapping)，即得前两个断言。
+对于最后一个断言，取 $g(x, y) = x/y$（$y \ne 0$），$g(x, 0) = 0$，
+它在 $y \ne 0$ 处连续，而 $c \ne 0$，所以 $P((X, c) \in C_g) = 1$，仍可使用连续映射定理。
+:::
 
 最后举一个淡收敛的性质，它说明淡收敛的定义可以减弱。
 
@@ -602,6 +629,18 @@ $E(e^{it c^T X_n})\to E(e^{it c^T X})$。
 $E(e^{i a^T X_n})\to E(e^{i a^T X})$。
 由此显而易见定理的断言成立。
 :::
+
+## 参考文献
+
+```bibliography
+Schervish1995:
+  type: book
+  author: Mark J. Schervish
+  title: Theory of Statistics
+  year: 1995
+  series: Springer Series in Statistics
+  publisher: Springer
+```
 
 ```terms
 依分布收敛:
