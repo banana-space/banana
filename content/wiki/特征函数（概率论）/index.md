@@ -8,8 +8,6 @@ navboxes: [概率论]
 关于其他含义，请参见[[特征函数]]。
 </disambiguation>
 
-
-
 在[[概率论]]中，**特征函数**是[[随机变量]]的一种性质。
 大致来说，随机变量的特征函数就是该随机变量的[[概率分布]]的 [[Fourier 变换]]。
 
@@ -215,7 +213,7 @@ $\mu$ 是 $(\mathbb R^k, \mathcal B_k)$ 上的概率测度，$\phi$ 是其特征
 如果 $\mu(\partial A)= 0$，就有
 \[
 \mu(A)= \lim_{T\to +\infty} \frac{1}{(2\pi)^k } \int_{\{t: \max|t_j|\le T\}} \prod_{j=1}^{k}
-\frac{e^{-i t_j a_j}- e^{-i t_j b_j}}{i t_j} e^{i t_j x_j} \phi(t) \mathrm{d} t.
+\frac{e^{-i t_j a_j}- e^{-i t_j b_j}}{i t_j} \phi(t) \mathrm{d} t.
 \]
 于是 $\mu$ 被其特征函数唯一确定。
 :::
