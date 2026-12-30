@@ -8,12 +8,6 @@ navboxes: [概率论]
 关于其他含义，请参见[[特征函数]]。
 </disambiguation>
 
-<problems>
-- “反演公式”一节中多元反演公式的极限表达式里的因子 $e^{i t_j x_j}$ 似乎是多余的（$x_j$ 在式中没有定义；证明中 $I_T$ 的定义不含此因子）。
-- “反演公式”一节的多元反演公式及其证明第二段中，“$\mu$ 被其分布函数唯一确定”似乎应为“被其特征函数唯一确定”。
-- “反演公式”一节中多元反演公式的证明第二段似乎不完整：$a_i, b_i$ 避开 $\mu$ 的原子的坐标并不能保证 $\mu(\partial A) = 0$（例如 $\mu$ 可能在某个超平面 $x_1 = c$ 上有正测度而没有原子）。
-</problems>
-
 在[[概率论]]中，**特征函数**是[[随机变量]]的一种性质。
 大致来说，随机变量的特征函数就是该随机变量的[[概率分布]]的 [[Fourier 变换]]。
 
@@ -219,9 +213,9 @@ $\mu$ 是 $(\mathbb R^k, \mathcal B_k)$ 上的概率测度，$\phi$ 是其特征
 如果 $\mu(\partial A)= 0$，就有
 \[
 \mu(A)= \lim_{T\to +\infty} \frac{1}{(2\pi)^k } \int_{\{t: \max|t_j|\le T\}} \prod_{j=1}^{k}
-\frac{e^{-i t_j a_j}- e^{-i t_j b_j}}{i t_j} e^{i t_j x_j} \phi(t) \mathrm{d} t.
+\frac{e^{-i t_j a_j}- e^{-i t_j b_j}}{i t_j} \phi(t) \mathrm{d} t.
 \]
-于是 $\mu$ 被其分布函数唯一确定。
+于是 $\mu$ 被其特征函数唯一确定。
 :::
 
 ::: proof
@@ -238,16 +232,16 @@ I_T= \frac{1}{(2\pi)^k } \int_{\mathbb R^k} \left( \prod_{j=1}^{k} \int_{-T}^{T}
 \]
 每一个被积项正形如一元时的被积项，重复相应计算过程就知道反演公式成立。
 
-我们断言反演公式蕴含 $\mu$ 被其分布函数唯一确定。其实，反演公式表明对于
+我们断言反演公式蕴含 $\mu$ 被其特征函数唯一确定。其实，反演公式表明对于
 $\mu(\partial A)= 0$ 的 $A$，$\mu(A)$ 由特征函数确定。
-$\mu$ 只在至多可数多个点 $(x_{1,n}, \cdots, x_{k,n})$（$n\in \mathbb Z_+$）有点质量（即
-$\mu(\{(x_{1,n}, \cdots, x_{k,n})\})> 0$），
-记 $D= \mathbb R- \{x_{j,n}: 1\le j\le k, n\in\mathbb Z_+\}$，
-$D$ 是 $\mathbb R$ 去掉至多可数个点，是稠密的（因为任意开区间必有不属于 $\{x_{j,n}\}$ 的点）。
-如果 $a_i, b_i\in D, 1\le i\le k$，
-则半开半闭矩形区域 $\{(x_1,\cdots, x_k): a_i< x_i\le b_i, 1\le i\le k \}$ 满足
-$\mu(\partial A)= 0$，其 $\mu$-测度被特征函数确定。
-由 $D$ 的稠密性，任意一个半开半闭矩形都可以被满足 $\mu(\partial A)= 0$ 的半开半闭矩形逼近。
+对于取定的指标 $i$，记
+\[
+D_i= \{x_i\in\mathbb R\mid\mu(\mathbb R^{i-1}\times \{x_i\}\times \mathbb R^{k-i})>0\},
+\]
+则 $D_i$ 至多可数。若半开半闭矩形
+$A= \{(x_1,\cdots, x_k): a_i< x_i\le b_i, 1\le i\le k \}$
+使得 $\mu(\partial A)>0$，则存在 $i$ 使得 $a_i\in D_i$ 或者 $b_i\in D_i$。
+于是任意一个半开半闭矩形都可以被满足 $\mu(\partial A)= 0$ 的半开半闭矩形逼近。
 :::
 
 作为推论，
