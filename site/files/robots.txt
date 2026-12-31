@@ -4,8 +4,6 @@ Disallow: /edit/
 Disallow: /history/
 Disallow: /diff/
 Disallow: /api/
-Disallow: /legacy/
-Disallow: /w/
 Allow: /
 
 User-agent: GPTBot

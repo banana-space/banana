@@ -1,6 +1,6 @@
 # 服务器部署
 
-站点 `https://bananaspace.org/`：Apache 提供静态文件，`/api/` 转发到 API；旧站（MediaWiki）只读，位于 `/legacy/`。服务器定时拉取 GitHub 上的 `banana-space/banana`，有新的提交就完整构建并发布。本文的文件都在 `deploy/` 中（Apache 配置除外，见下）。
+站点 `https://bananaspace.org/`：Apache 提供静态文件，`/api/` 转发到 API。服务器定时拉取 GitHub 上的 `banana-space/banana`，有新的提交就完整构建并发布。本文的文件都在 `deploy/` 中（Apache 配置除外，见下）。
 
 ## 布局
 
@@ -14,7 +14,7 @@
 /var/www/banana/               归同一用户所有，部署不需要 root
   releases/<提交>/              每次构建的 public/，与上一版相同的文件为硬链接
   current -> releases/<提交>    Apache 的 DocumentRoot
-/var/www/html/banana-space/    旧站，不变
+/var/www/html/errors/          维护页面
 ```
 
 `deploy/deploy.sh` 由 systemd 的用户定时器每次部署结束两分钟后运行一次：
@@ -29,7 +29,7 @@
 
 ## 准备
 
-1. **服务器软件**：Node.js 22（22.22.2 或更新）、24（24.15 或更新）或 26 以上，Git、rsync、OpenSSL。内存：API 约 0.6 GB（以 `--max-old-space-size=512` 运行，见 [预览与在线编辑](preview.md)），完整构建期间更多（单个进程最多约 1.9 GB），加上旧站的 MySQL 与 PHP，4 GB 的服务器应加 2–4 GB 交换空间，第一次构建时观察 `free -m`。磁盘：每个工作目录的 `.build/` 数 GB，每个版本约 500 MB（硬链接后增量很小）。
+1. **服务器软件**：Node.js 22（22.22.2 或更新）、24（24.15 或更新）或 26 以上，Git、rsync、OpenSSL。内存：API 约 0.6 GB（以 `--max-old-space-size=512` 运行，见 [预览与在线编辑](preview.md)），完整构建期间更多（单个进程最多约 1.9 GB），4 GB 的服务器应加 2–4 GB 交换空间，第一次构建时观察 `free -m`。磁盘：每个工作目录的 `.build/` 数 GB，每个版本约 500 MB（硬链接后增量很小）。
 2. **仓库**：在 GitHub 上为 `main` 设规则：只能经 PR 合并、需要审阅、禁止强制推送。合并即发布，审阅就是发布前的检查；机器人令牌有写权限，这条规则也防止它直接写入 `main`。
 3. **GitHub 登录与提交**：按 [在线编辑的 GitHub 设置](editor-setup.md) 的“正式部署”建 OAuth App（回调 `https://bananaspace.org/api/auth/callback`）与机器人令牌。
 4. **域名**：为 `bananaspace.org` 加 A/AAAA 记录（根域名不能用 CNAME），`www` 保留。生效后取得同时包含两个名称的证书：`sudo certbot certonly --apache -d bananaspace.org -d www.bananaspace.org`。
@@ -57,19 +57,22 @@ git clone https://github.com/banana-space/banana.git ~/banana/live
    systemctl --user start banana-deploy.timer
    ```
 
+3. 换上站点配置（见下），试用：页面与搜索；用 GitHub 登录；在编辑器中提交一次修改，确认仓库中出现 PR；合并它，几分钟后站点更新。
+
 `node` 不在 `/usr/local/bin` 或 `/usr/bin` 中时（例如用 nvm 安装），修改两个 service 文件的 `PATH`。
 
 ## Apache
 
-站点配置 `deploy/apache-site.conf` 不在仓库中（已被 git 忽略，由管理员保存，手动复制到服务器）。它是完整的站点配置：`http://` 与 `www` 永久跳转到 `https://bananaspace.org/`；静态站点；`/api/` 转发到 `127.0.0.1:8787`；旧站的 `/legacy/wiki/<页面>` 与 `/legacy/w/`，旧地址 `/w/…` 跳转到 `/legacy/w/…`。需要 `a2enmod ssl rewrite proxy proxy_http deflate remoteip`。它取代原来的 `/var/www/html/.htaccess`：旧站的短地址改为 `Alias`，`/static/` 与 503 页面 `/errors/` 照旧指向原来的文件，CPU 过载时的 503 与对最近更改、RSS、链入页面的限制移到配置中，只作用于 `/legacy/`。
+站点配置 `deploy/apache-site.conf` 不在仓库中（已被 git 忽略，由管理员保存，手动复制到服务器）。它是完整的站点配置：`http://` 与 `www` 永久跳转到 `https://bananaspace.org/`；静态站点；`/api/` 转发到 `127.0.0.1:8787`；维护页面 `/errors/`；旧站（MediaWiki，已于 2026 年底停用）的地址，见下。需要 `a2enmod ssl rewrite proxy proxy_http deflate remoteip`。
 
 - **读者的地址**：站点在 Cloudflare 之后。必须用 mod_remoteip 取得读者的地址（`RemoteIPHeader CF-Connecting-IP`），并且只信任 Cloudflare 的地址段（`RemoteIPTrustedProxy` 或 `RemoteIPTrustedProxyList`，地址段见 Cloudflare 的网站）；API 依赖这一点。
-- `<Directory /var/www/html/banana-space>` 中 PHP 的处理方式须与服务器原来的一致（mod_php，或 php-fpm 的 `SetHandler`）。
 - 维护 cookie 的值不进仓库：在服务器上建 `/etc/apache2/conf-enabled/banana-secrets.conf`（权限 600），写一行 `Define BANANA_MAINTENANCE_COOKIE <值>`。
-- 切换后删除（或改名）`/var/www/html/.htaccess`：`/legacy/w/` 的请求映射到 `/var/www/html/banana-space/`，Apache 仍会读取上级目录的 `.htaccess`，其中的规则会重复生效。原来以 `/var/www/html` 为 DocumentRoot 的默认站点（如 `000-default.conf`）也要停用或改为跳转，否则它继续以旧的方式提供旧站。
-- 产生 `/run/cpu-overloaded` 的监控也会看到完整构建：构建期间旧站可能返回 503。构建以 `Nice=10` 运行，监控若只计正常优先级的 CPU 时间（`/proc/stat` 的 user 与 system，不含 nice），则不受影响。
 
-旧的 `/wiki/<页面>` 由新站接管：迁移过来、名称相同的条目，Apache 自动补上末尾的 `/`；名称是某个条目的别名时跳转到该条目（见下）；其余页面显示新站的 404 页面。
+旧站的地址：
+
+- `/wiki/<页面>`：名称相同的条目，Apache 自动补上末尾的 `/`；名称是某个条目的别名时跳转到该条目（见下）；其余显示 404 页面。
+- `/legacy/wiki/<页面>`（旧站停用前的只读地址）跳转到 `/wiki/<页面>`，`/legacy/` 跳转到首页。
+- 其余 `/legacy/…` 与 `/w/…`（`index.php`、`api.php`、图片等）返回 410，表示已永久删除。
 
 ### 别名跳转
 
@@ -88,35 +91,6 @@ RewriteRule ^(/wiki/[^/]+?)/?$ %1?%2 [R=302,NE,L]
 - `RewriteMap` 只能写在服务器或虚拟主机配置中，不能写在 `.htaccess` 或 `<Directory>` 中。mod_rewrite 在对照表文件的修改时间变化时重新读取它，所以切换 `current` 之后立即生效，不需要重新加载 Apache。
 - 使用 302 而不是 301：别名以后可能成为独立的条目，浏览器会长期缓存 301。MediaWiki 的重定向页面也不是永久跳转。
 - `npm run serve` 读取同一张对照表，以同样的方式跳转。以上规则已在本地用 Apache 2.4.69 验证，包括切换 `current` 后读取新的对照表。
-
-## 旧站只读
-
-`LocalSettings.php`：
-
-```php
-$wgServer = "https://bananaspace.org";
-$wgScriptPath = "/legacy/w";
-$wgArticlePath = "/legacy/wiki/$1";
-$wgResourceBasePath = $wgScriptPath;
-// $wgUploadPath、$wgLogos 等若写了绝对地址，也改到 /legacy/w/ 下。
-
-// 只读，登录照常：撤销所有人（'*' 包括已登录的用户）的写入权限。
-foreach ( [ 'edit', 'createpage', 'createtalk', 'upload', 'reupload', 'move', 'delete', 'createaccount' ] as $right ) {
-	$wgRevokePermissions['*'][$right] = true;
-}
-$wgSiteNotice = "旧站已只读。新站：[https://bananaspace.org/ bananaspace.org]";
-```
-
-不用 `$wgReadOnly`：它禁止一切数据库写入，可能使登录失败。修改 `LocalSettings.php` 本身会使 MediaWiki 的解析缓存失效；如果启用了 `$wgUseFileCache`，清空文件缓存。旧站渲染所依赖的其他服务保持运行。
-
-## 切换步骤
-
-新站先在 `bananaspace.org` 上运行、试用，此时 `www.bananaspace.org` 仍是旧站：
-
-1. 完成上面的准备与安装。Apache 中先只启用新站的 `bananaspace.org` 部分（不含旧站与跳转）。
-2. 试用：页面与搜索；用 GitHub 登录；在编辑器中提交一次修改，确认仓库中出现 PR；合并它，几分钟后站点更新。
-3. 切换（几分钟）：备份旧站的数据库与 `images/`；修改 `LocalSettings.php`；换上完整的 `apache-site.conf`；`sudo apachectl configtest && sudo systemctl reload apache2`。
-4. 检查：`/legacy/wiki/<页面>` 能打开、能登录、不能编辑；`https://www.bananaspace.org/w/index.php?title=X` 跳转到 `https://bananaspace.org/legacy/w/index.php?title=X`；`/wiki/<已迁移的条目>` 打开新站。
 
 ## 日常
 

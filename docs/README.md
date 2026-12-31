@@ -31,7 +31,7 @@
 | [搜索](search.md) | Pagefind 索引、中文检索与搜索界面 |
 | [预览与检查](preview.md) | 检查、`serve` 增量更新、常驻预览服务、API 与编辑器页面 |
 | [在线编辑的 GitHub 设置](editor-setup.md) | 登录、提交 PR 所需的 OAuth App、token 与密钥 |
-| [服务器部署](deploy.md) | 定时拉取与构建、API 的 systemd 单元、Apache 与旧站 |
+| [服务器部署](deploy.md) | 定时拉取与构建、API 的 systemd 单元、Apache |
 | [对照检查](compare.md) | 比较两个提交构建出的站点 |
 
 ## 构建流程
