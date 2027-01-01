@@ -48,7 +48,7 @@ function recentChanges(site, changes) {
       : '';
     return html`
     <li class="home-recent-item">
-      <span class="home-recent-date"><time class="home-recent-day${repeat ? ' is-repeat' : ''}" datetime="${instant}" data-local-time data-format="${t('recent_changes_date')}" data-year-format="${t('home_recent_year_date')}" data-today="${t('recent_changes_today')}" data-yesterday="${t('recent_changes_yesterday')}">${t('recent_changes_date').replace('{month}', time.getUTCMonth() + 1).replace('{day}', time.getUTCDate())}</time></span>
+      <span class="home-recent-date"><time class="home-recent-day${repeat ? ' is-repeat' : ''}" datetime="${instant}" data-local-time data-format="${t('recent_changes_date')}" data-today="${t('recent_changes_today')}" data-yesterday="${t('recent_changes_yesterday')}">${t('recent_changes_date').replace('{month}', time.getUTCMonth() + 1).replace('{day}', time.getUTCDate())}</time></span>
       <span class="home-recent-pages">
         <span class="home-recent-line"><span class="home-recent-names" id="home-recent-names-${index}">${names.map((name, position) => html`<span class="home-recent-entry">${name}${position < names.length - 1 ? html`<span class="home-recent-separator"><span aria-hidden="true">·</span><span class="sr-only">、</span></span>` : ''}</span>`)}${change.book ? html`<span class="home-recent-count">${t('home_recent_in_book', { Count: change.pages })}</span>` : ''}${several && change.more ? html`<span class="home-recent-rest" hidden>${t('home_recent_rest', { Count: change.pages })}</span>` : ''}</span>${toggle}</span>
         ${change.title ? html`<span class="home-recent-summary">${change.title}</span>` : ''}

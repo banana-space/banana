@@ -61,7 +61,6 @@ home_recent_more: "{Count} 个页面"
 home_recent_rest: "等 {Count} 个页面"
 home_recent_collapse: 收起
 home_recent_in_book: 中的 {Count} 个页面
-home_recent_year_date: "{year} 年 {month} 月 {day} 日"
 home_recent_changes_text: 网站的最新动态
 home_help_text: 如何编辑条目与讲义
 home_github_text: 报告问题或发起讨论
